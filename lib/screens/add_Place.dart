@@ -1,25 +1,37 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class AddPlace extends StatefulWidget {
-  const AddPlace({super.key});
+class AddPlaceScreen extends StatefulWidget {
+  const AddPlaceScreen({super.key});
 
   @override
-  State<AddPlace> createState() => _AddPlaceState();
+  State<AddPlaceScreen> createState() => _AddPlaceState();
 }
 
-class _AddPlaceState extends State<AddPlace> {
+class _AddPlaceState extends State<AddPlaceScreen> {
   void addItem() {}
 
   @override
   Widget build(BuildContext context) {
+    final _titleContoller = TextEditingController();
+
+    @override
+    void dispose() {
+      _titleContoller.dispose();
+      super.dispose();
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text('Add new Place')),
-      body: Container(
+      body: SingleChildScrollView(
         padding: EdgeInsets.all(12),
         child: Column(
           children: [
-            TextFormField(decoration: InputDecoration(label: Text('Title'))),
+            TextField(
+              decoration: InputDecoration(label: Text('Title'),),
+              controller: _titleContoller,
+              style: TextStyle(color: Colors.white),
+            ),
             SizedBox(height: 12),
             TextButton.icon(
               onPressed: addItem, // <- your function
