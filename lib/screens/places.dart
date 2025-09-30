@@ -1,5 +1,4 @@
 import 'package:favorite_places/providers/user_places.dart';
-import 'package:favorite_places/screens/places_details.dart';
 import 'package:favorite_places/widgets/places_list.dart';
 import 'package:flutter/material.dart';
 import 'package:favorite_places/screens//add_Place.dart';
@@ -26,15 +25,7 @@ class PlacesScreen extends ConsumerWidget {
             ),
           ],
         ),
-      body: GestureDetector(
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (ctx) => PlacesDetailsScreen()),
-          );
-        },
-        child: PlacesList(places: userPlaces),
-      ),
-
+        body: PlacesList(places: userPlaces,)
     );
   }
 }

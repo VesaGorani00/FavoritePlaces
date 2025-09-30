@@ -1,3 +1,4 @@
+import 'package:favorite_places/screens/places_details.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -18,7 +19,12 @@ class PlacesList extends StatelessWidget {
         itemBuilder: (ctx, index) => ListTile(
           title: Text(places[index].title, style: TextStyle(color: Colors.white),
             ),
-        )
+          onTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (ctx) => PlacesDetailsScreen(place: places[index])),
+            );
+          },
+        ),
     );
   }
 }
