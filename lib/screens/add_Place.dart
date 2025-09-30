@@ -1,3 +1,4 @@
+import 'package:favorite_places/widgets/image_input.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,6 +47,8 @@ class _AddPlaceState extends ConsumerState<AddPlaceScreen> {
               controller: _titleContoller,
               style: TextStyle(color: Colors.white),
             ),
+            SizedBox(height: 12,),
+            ImageInput(),
             SizedBox(height: 12),
             TextButton.icon(
               onPressed: _savePlace, // <- your function
