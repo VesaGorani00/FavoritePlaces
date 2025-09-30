@@ -1,38 +1,42 @@
+import 'package:favorite_places/providers/user_places.dart';
+import 'package:favorite_places/screens/places_details.dart';
 import 'package:favorite_places/widgets/places_list.dart';
 import 'package:flutter/material.dart';
 import 'package:favorite_places/screens//add_Place.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class PlacesScreen extends StatefulWidget {
+class PlacesScreen extends ConsumerWidget {
   const PlacesScreen({super.key});
 
   @override
-  State<PlacesScreen> createState() {
-   return _PlacesState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final userPlaces = ref.watch(userPlacesProvider);
+
+    return Scaffold(
+        appBar: AppBar(
+          title: Text('Your Places'),
+          actions: [
+            IconButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (ctx) => AddPlaceScreen()),
+                );
+              }, // call your function here
+              icon: Icon(Icons.add),
+            ),
+          ],
+        ),
+      body: GestureDetector(
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (ctx) => PlacesDetailsScreen()),
+          );
+        },
+        child: PlacesList(places: userPlaces),
+      ),
+
+    );
   }
 }
-
- class _PlacesState extends State<PlacesScreen> {
-
-
-   @override
-   Widget build(BuildContext context) {
-     return Scaffold(
-       appBar: AppBar(
-         title: Text('Your Places'),
-         actions: [
-           IconButton(
-             onPressed: () {
-               Navigator.of(context).push(
-                 MaterialPageRoute(builder: (ctx) => AddPlaceScreen()),
-               );
-             }, // call your function here
-             icon: Icon(Icons.add),
-           ),
-         ],
-       ),
-       body: PlacesList(places: [])
-     );
-   }
- }
 
 
